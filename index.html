@@ -1,41 +1,613 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hoover Robotics Club — Palo Alto Robotics News</title>
-  <meta name="description" content="A community hub for robotics news, camps, competitions, and events around Palo Alto.">
-  <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoover Robotics Club — Palo Alto Youth Robotics Community Board</title>
+  <meta name="description" content="Palo Alto youth robotics community board featuring local summer camps, workshops, competitions, and club announcements." />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
+
+  <!-- Header -->
   <header class="site-header">
-    <div class="header-inner">
-      <a class="site-title" href="/">Hoover Robotics Club</a>
-      <nav class="site-nav">
-        <a href="/" class="active">Home</a>
-        <a href="/about.html">About</a>
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Hoover Robotics Club Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="8" width="16" height="11" rx="3"></rect>
+            <path d="M12 4v4"></path>
+            <circle cx="12" cy="3" r="1"></circle>
+            <circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"></circle>
+            <circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"></circle>
+            <path d="M9.5 16.5h5"></path>
+            <path d="M2 13h2"></path>
+            <path d="M20 13h2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Hoover Robotics Club</span>
+          <span class="brand-sub">hooverroboticsclub.org · Palo Alto, CA</span>
+        </div>
+      </a>
+
+      <nav class="nav-actions" aria-label="Primary navigation">
+        <a href="#board" class="nav-link">Community Board</a>
+        <a href="#pathways" class="nav-link">Pathways</a>
+        <a href="about.html" class="nav-link">About</a>
+        <button type="button" class="btn btn-primary" id="openSubmitNav">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Share a Post
+        </button>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1>Robotics happenings in Palo Alto</h1>
-      <p>News, camps, competitions, and events for the local robotics community — curated by Hoover Robotics Club.</p>
-    </section>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Palo Alto Youth Robotics Community Board
+        </div>
+        <h1>Build, code, and discover <span class="accent">local robotics</span> in Palo Alto.</h1>
+        <p class="lead">
+          A simple neighborhood hub for Hoover Robotics Club families, mentors, and local teams to share verified summer camps, hands-on workshops, competition notes, and community updates.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#board" class="btn btn-teal">Browse Announcements</a>
+          <button type="button" class="btn btn-ghost" id="copyEmailHero">Copy Contact Email</button>
+        </div>
+      </div>
 
-    <h2 class="section-heading">Latest Posts</h2>
-
-    <div class="post-card">
-      <h3><a href="/posts/kalipso-summer-camp-2026.html">Kalipso Robotics Summer Camp</a></h3>
-      <div class="post-meta">December 26, 2026</div>
-      <p class="post-excerpt">Kalipso Robotics is hosting a summer camp for students interested in robotics. Read on for details.</p>
+      <aside class="hero-card" id="pathways" aria-label="Common Palo Alto Youth Robotics Pathways">
+        <div class="hero-card-title">
+          <span>Local Pathway Snapshot</span>
+          <span style="font-weight:600;color:var(--teal-700);text-transform:none;letter-spacing:0;">Ages ~8–18</span>
+        </div>
+        <div class="pathway-list">
+          <div class="pathway-item">
+            <span class="pathway-badge badge-fll">FLL</span>
+            <div>
+              <h3>FIRST LEGO League</h3>
+              <p>Team-based LEGO robotics, research project, and core values for elementary and middle schoolers.</p>
+            </div>
+          </div>
+          <div class="pathway-item">
+            <span class="pathway-badge badge-vex">VEX IQ</span>
+            <div>
+              <h3>VEX IQ Robotics</h3>
+              <p>Snap-together engineering, autonomous coding, and driver-control game challenges.</p>
+            </div>
+          </div>
+          <div class="pathway-item">
+            <span class="pathway-badge badge-ftc">FTC</span>
+            <div>
+              <h3>FIRST Tech Challenge</h3>
+              <p>Metal chassis builds, CAD design, and Java programming for middle &amp; high school teams.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
     </div>
+  </section>
 
+  <!-- Main Board -->
+  <main class="board-section" id="board">
+    <div class="container">
+      <div class="controls-bar" role="region" aria-label="Filter and search announcements">
+        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Post categories"></div>
+
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search camps, CAD, VEX IQ, FTC..."
+            aria-label="Search community board posts"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-search" aria-label="Clear search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="results-meta" id="resultsMeta"></div>
+
+      <!-- Featured Section -->
+      <div id="featuredContainer" hidden>
+        <div class="featured-heading">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          Featured Highlights
+        </div>
+        <div class="posts-grid" id="featuredGrid"></div>
+      </div>
+
+      <!-- Regular Posts Section -->
+      <div id="regularContainer" hidden>
+        <div class="featured-heading" id="regularHeading" style="color: var(--slate-500);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          Community Info &amp; Upcoming Slots
+        </div>
+        <div class="posts-grid" id="regularGrid"></div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" hidden>
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <h3>No matching posts found</h3>
+        <p>Try a different keyword or switch back to all categories.</p>
+        <button type="button" class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
+      </div>
+
+      <!-- Community Submission Banner -->
+      <section class="submit-banner" aria-label="Share an event or announcement">
+        <div>
+          <h2>Running a Palo Alto robotics camp, workshop, or team meetup?</h2>
+          <p>
+            Parents, coaches, and student-led teams can email details to
+            <strong style="color:#ffffff;">hoover.robotics.club@gmail.com</strong>
+            to be featured on the Hoover Robotics Club community board.
+          </p>
+        </div>
+        <div class="banner-actions">
+          <button type="button" class="btn btn-amber" id="openSubmitBanner">Submit an Announcement</button>
+          <a href="mailto:hoover.robotics.club@gmail.com?subject=Hoover%20Robotics%20Club%20%E2%80%94%20Community%20Board%20Submission" class="btn btn-outline-light">Email Directly</a>
+        </div>
+      </section>
+    </div>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    Hoover Robotics Club &middot; <a href="mailto:hoover.robotics.club@gmail.com">hoover.robotics.club@gmail.com</a>
+    <div class="container footer-inner">
+      <div>
+        <strong>Hoover Robotics Club</strong> · Palo Alto, California ·
+        <a href="mailto:hoover.robotics.club@gmail.com">hoover.robotics.club@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="#board">Board</a>
+        <a href="#pathways">Pathways</a>
+        <a href="about.html">About</a>
+        <a href="https://www.kalipsorobotics.com/about-3-1" target="_blank" rel="noopener noreferrer">Kalipso Robotics</a>
+      </div>
+    </div>
   </footer>
+
+  <!-- Submit Post Modal -->
+  <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="submitModalTitle">Share with Hoover Robotics Club</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;">
+          Send your local camp, workshop, scrimmage, or team announcement and we will add it to the board. Please include:
+        </p>
+        <ul class="checklist">
+          <li>Program title &amp; organizing team/host</li>
+          <li>Category (Summer Camp, Workshop, Competition, or Announcement)</li>
+          <li>Target age or grade range</li>
+          <li>Official registration/info link (do not send private student contact info)</li>
+        </ul>
+        <div class="email-copy-box">
+          <code id="clubEmailText">hoover.robotics.club@gmail.com</code>
+          <button type="button" class="btn btn-ghost" id="copyEmailModal" style="padding:6px 12px;font-size:0.8rem;">Copy</button>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelModalBtn">Close</button>
+          <a href="mailto:hoover.robotics.club@gmail.com?subject=Hoover%20Robotics%20Club%20%E2%80%94%20Community%20Board%20Submission&body=Program%20Title%3A%0AHost%20%2F%20Team%3A%0ACategory%20(Summer%20Camps%20%2F%20Competitions%20%2F%20Workshops%20%2F%20Announcements)%3A%0AAges%20%2F%20Grades%3A%0ADates%20%2F%20Season%3A%0AOfficial%20Link%3A%0AShort%20Summary%3A%0A" class="btn btn-teal">Open Email Draft</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       EASY POST MANAGEMENT — Edit or add items in the POSTS array below!
+       =====================================================================
+       To add a new announcement, copy one { ... } block, paste it inside
+       POSTS, and update its fields.
+
+       Valid categories:
+         - "Summer Camps"
+         - "Competitions"
+         - "Workshops"
+         - "Announcements"
+
+       Fields:
+         title     : Short headline shown on the card
+         category  : One of the 4 categories above
+         host      : Organizing team, club, or school
+         ages      : Recommended age / grade group
+         season    : Dates, season note, or "Check official site..."
+         summary   : 1–3 clear sentences describing the post
+         link      : Optional URL (external https://... or mailto:...)
+         linkLabel : Button text for the link
+         badgeNote : Optional small status note on the bottom left of card
+         featured  : true = pinned to the Featured Highlights section
+       ===================================================================== */
+    const POSTS = [
+      {
+        title: "Kalipso Robotics Kickstarters Camps",
+        category: "Summer Camps",
+        host: "Kalipso Robotics (Student-Led FTC Team 23346 · Palo Alto, CA)",
+        ages: "Ages 7–12",
+        season: "Jul 12–16, 2027 (Beginner) · Jul 19–23, 2027 (Intermediate)",
+        summary:
+          "Hands-on summer robotics camp, back for its 3rd year in Palo Alto. Mornings (9:30–12pm) cover end-to-end designing, manufacturing, and building; afternoons (1–3:30pm) cover coding games and robots in Scratch, Python, and Java. Early-bird discount for registrations before Feb 28.",
+        link: "https://kalipsorobotics.com/kickstarters27",
+        linkLabel: "Register Now",
+        badgeNote: "Early-bird deadline: Feb 28, 2027",
+        featured: true,
+        poster: "assets/kalipso-kickstarters-2027.png"
+      },
+      {
+        title: "Welcome to Hoover Robotics Club",
+        category: "Announcements",
+        host: "Hoover Robotics Club · Palo Alto, CA",
+        ages: "K–8 Families & Local Teams",
+        season: "Ongoing community board",
+        summary:
+          "Hoover Robotics Club is active in Palo Alto youth robotics, including VEX IQ and community teams. Parents, coaches, and local robotics groups are welcome to email us to share camps, workshops, scrimmages, or team news.",
+        link: "mailto:hoover.robotics.club@gmail.com?subject=Hoover%20Robotics%20Club%20%E2%80%94%20Post%20Submission",
+        linkLabel: "Email the Club",
+        badgeNote: "Community welcome",
+        featured: true
+      },
+      {
+        title: "Palo Alto Robotics Pathway Overview (FLL, VEX IQ & FTC)",
+        category: "Announcements",
+        host: "Hoover Robotics Club · Local Info",
+        ages: "Elementary through High School",
+        season: "Seasonal registration varies by program",
+        summary:
+          "New to youth robotics? Local students commonly start with FIRST LEGO League (FLL) or VEX IQ for building and block/Python coding, then progress to FIRST Tech Challenge (FTC) for CAD, Java, and custom metal robots.",
+        link: "#pathways",
+        linkLabel: "View Pathway Snapshot",
+        badgeNote: "Local info guide",
+        featured: false
+      },
+      {
+        title: "Upcoming Workshop Slot — Share a Local Session",
+        category: "Workshops",
+        host: "Open Community Listing",
+        ages: "To be announced by host",
+        season: "Submit upcoming dates via email",
+        summary:
+          "Hosting a beginner CAD walkthrough, Java coding clinic, soldering intro, or weekend build session in Palo Alto? Send us the host name, target grades, and official signup page to list it here.",
+        link: "mailto:hoover.robotics.club@gmail.com?subject=Workshop%20Listing%20%E2%80%94%20Hoover%20Robotics%20Club",
+        linkLabel: "Submit Workshop",
+        badgeNote: "Template slot",
+        featured: false
+      },
+      {
+        title: "Competition & Scrimmage Updates — Bay Area Events",
+        category: "Competitions",
+        host: "Open Community Listing",
+        ages: "FLL / VEX IQ / FTC Teams",
+        season: "Check official league calendars for confirmed dates",
+        summary:
+          "This section collects local tournament reminders, practice scrimmages, and volunteer judge/referee calls around Palo Alto and the Peninsula. Email the club with confirmed event links to post updates.",
+        link: "mailto:hoover.robotics.club@gmail.com?subject=Competition%20Update%20%E2%80%94%20Hoover%20Robotics%20Club",
+        linkLabel: "Share Event Update",
+        badgeNote: "Template slot",
+        featured: false
+      }
+    ];
+
+    /* =====================================================================
+       App Logic — Filtering, Search, Rendering & Modal Controls
+       ===================================================================== */
+    const CATEGORIES = ["All", "Summer Camps", "Competitions", "Workshops", "Announcements"];
+    const CATEGORY_CLASS = {
+      "Summer Camps": "cat-summer-camps",
+      "Competitions": "cat-competitions",
+      "Workshops": "cat-workshops",
+      "Announcements": "cat-announcements"
+    };
+
+    const state = {
+      category: "All",
+      query: ""
+    };
+
+    const els = {
+      filterTabs: document.getElementById("filterTabs"),
+      searchInput: document.getElementById("searchInput"),
+      clearSearchBtn: document.getElementById("clearSearchBtn"),
+      resultsMeta: document.getElementById("resultsMeta"),
+      featuredContainer: document.getElementById("featuredContainer"),
+      featuredGrid: document.getElementById("featuredGrid"),
+      regularContainer: document.getElementById("regularContainer"),
+      regularHeading: document.getElementById("regularHeading"),
+      regularGrid: document.getElementById("regularGrid"),
+      emptyState: document.getElementById("emptyState"),
+      resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+      submitModal: document.getElementById("submitModal"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      cancelModalBtn: document.getElementById("cancelModalBtn"),
+      openSubmitNav: document.getElementById("openSubmitNav"),
+      openSubmitBanner: document.getElementById("openSubmitBanner"),
+      copyEmailHero: document.getElementById("copyEmailHero"),
+      copyEmailModal: document.getElementById("copyEmailModal"),
+      toast: document.getElementById("toast")
+    };
+
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function copyClubEmail() {
+      const email = "hoover.robotics.club@gmail.com";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(
+          () => showToast("Copied " + email),
+          () => fallbackCopy(email)
+        );
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied " + text);
+      } catch (err) {
+        showToast("Email: " + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getCategoryCounts() {
+      const counts = { All: POSTS.length };
+      CATEGORIES.slice(1).forEach(cat => { counts[cat] = 0; });
+      POSTS.forEach(post => {
+        if (counts[post.category] !== undefined) {
+          counts[post.category] += 1;
+        }
+      });
+      return counts;
+    }
+
+    function renderTabs() {
+      const counts = getCategoryCounts();
+      els.filterTabs.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            class="tab-btn ${active ? "active" : ""}"
+            data-category="${escapeHtml(cat)}"
+          >
+            <span>${escapeHtml(cat)}</span>
+            <span class="tab-count">${counts[cat]}</span>
+          </button>
+        `;
+      }).join("");
+
+      els.filterTabs.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.category;
+          render();
+        });
+      });
+    }
+
+    function matchesFilter(post) {
+      const catMatch = state.category === "All" || post.category === state.category;
+      if (!catMatch) return false;
+      const q = state.query.trim().toLowerCase();
+      if (!q) return true;
+      const haystack = [
+        post.title,
+        post.category,
+        post.host,
+        post.ages,
+        post.season,
+        post.summary,
+        post.badgeNote
+      ].join(" ").toLowerCase();
+      return haystack.includes(q);
+    }
+
+    function buildCardHtml(post) {
+      const catClass = CATEGORY_CLASS[post.category] || "cat-announcements";
+      const isExternal = post.link && /^https?:\/\//i.test(post.link);
+      const isHash = post.link && post.link.startsWith("#");
+      const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+      const ctaClass = post.featured ? "card-cta" : "card-cta secondary";
+      const iconSvg = isExternal
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`
+        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
+
+      const actionHtml = post.link
+        ? `<a href="${escapeHtml(post.link)}" class="${ctaClass}"${targetAttr}${isHash ? "" : ""}>${escapeHtml(post.linkLabel || "Learn More")}${iconSvg}</a>`
+        : "";
+
+      const posterHtml = post.poster
+        ? `<a href="${escapeHtml(post.link || post.poster)}"${targetAttr}><img class="card-poster" src="${escapeHtml(post.poster)}" alt="${escapeHtml(post.title)} poster" loading="lazy"></a>`
+        : "";
+
+      return `
+        <article class="post-card ${post.featured ? "featured" : ""}">
+          ${posterHtml}
+          <div class="card-top">
+            <div class="chip-group">
+              <span class="cat-badge ${catClass}">${escapeHtml(post.category)}</span>
+              ${post.featured ? `<span class="featured-pill">★ Featured</span>` : ""}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="card-title">${escapeHtml(post.title)}</h3>
+            <div class="card-host">${escapeHtml(post.host)}</div>
+          </div>
+
+          <p class="card-summary">${escapeHtml(post.summary)}</p>
+
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Ages / Group</span>
+              <span class="meta-value">${escapeHtml(post.ages)}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Dates / Status</span>
+              <span class="meta-value">${escapeHtml(post.season)}</span>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <span class="card-note">${escapeHtml(post.badgeNote || "")}</span>
+            ${actionHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      renderTabs();
+
+      const filtered = POSTS.filter(matchesFilter);
+      const featured = filtered.filter(p => p.featured);
+      const regular = filtered.filter(p => !p.featured);
+
+      els.clearSearchBtn.classList.toggle("visible", state.query.length > 0);
+
+      const categoryLabel = state.category === "All" ? "all categories" : state.category;
+      const queryPart = state.query.trim() ? ` matching “${escapeHtml(state.query.trim())}”` : "";
+      els.resultsMeta.innerHTML = `
+        <span>Showing <strong>${filtered.length}</strong> ${filtered.length === 1 ? "post" : "posts"} in ${escapeHtml(categoryLabel)}${queryPart}</span>
+        <span>${POSTS.length} total listings</span>
+      `;
+
+      if (filtered.length === 0) {
+        els.featuredContainer.hidden = true;
+        els.regularContainer.hidden = true;
+        els.emptyState.hidden = false;
+        return;
+      }
+
+      els.emptyState.hidden = true;
+
+      if (featured.length > 0) {
+        els.featuredContainer.hidden = false;
+        els.featuredGrid.innerHTML = featured.map(buildCardHtml).join("");
+      } else {
+        els.featuredContainer.hidden = true;
+        els.featuredGrid.innerHTML = "";
+      }
+
+      if (regular.length > 0) {
+        els.regularContainer.hidden = false;
+        els.regularHeading.style.display = featured.length > 0 ? "flex" : "none";
+        els.regularGrid.innerHTML = regular.map(buildCardHtml).join("");
+      } else {
+        els.regularContainer.hidden = true;
+        els.regularGrid.innerHTML = "";
+      }
+    }
+
+    function openModal() {
+      els.submitModal.classList.add("open");
+    }
+
+    function closeModal() {
+      els.submitModal.classList.remove("open");
+    }
+
+    // Event bindings
+    els.searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    els.clearSearchBtn.addEventListener("click", () => {
+      state.query = "";
+      els.searchInput.value = "";
+      els.searchInput.focus();
+      render();
+    });
+
+    els.resetFiltersBtn.addEventListener("click", () => {
+      state.category = "All";
+      state.query = "";
+      els.searchInput.value = "";
+      render();
+    });
+
+    els.openSubmitNav.addEventListener("click", openModal);
+    els.openSubmitBanner.addEventListener("click", openModal);
+    els.closeModalBtn.addEventListener("click", closeModal);
+    els.cancelModalBtn.addEventListener("click", closeModal);
+    els.copyEmailHero.addEventListener("click", copyClubEmail);
+    els.copyEmailModal.addEventListener("click", copyClubEmail);
+
+    els.submitModal.addEventListener("click", (e) => {
+      if (e.target === els.submitModal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && els.submitModal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    // Initial render
+    render();
+  </script>
 </body>
 </html>

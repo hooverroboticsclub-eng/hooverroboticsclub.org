@@ -1,41 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About — Hoover Robotics Club</title>
-  <meta name="description" content="About Hoover Robotics Club, a community hub for robotics news in Palo Alto.">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="description" content="About Hoover Robotics Club, a Palo Alto youth robotics community board." />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
+
+  <!-- Header -->
   <header class="site-header">
-    <div class="header-inner">
-      <a class="site-title" href="/">Hoover Robotics Club</a>
-      <nav class="site-nav">
-        <a href="/">Home</a>
-        <a href="/about.html" class="active">About</a>
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Hoover Robotics Club Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="8" width="16" height="11" rx="3"></rect>
+            <path d="M12 4v4"></path>
+            <circle cx="12" cy="3" r="1"></circle>
+            <circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"></circle>
+            <circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"></circle>
+            <path d="M9.5 16.5h5"></path>
+            <path d="M2 13h2"></path>
+            <path d="M20 13h2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Hoover Robotics Club</span>
+          <span class="brand-sub">hooverroboticsclub.org · Palo Alto, CA</span>
+        </div>
+      </a>
+
+      <nav class="nav-actions" aria-label="Primary navigation">
+        <a href="index.html#board" class="nav-link">Community Board</a>
+        <a href="index.html#pathways" class="nav-link">Pathways</a>
+        <a href="about.html" class="nav-link" style="color: var(--navy-900); font-weight: 700;">About</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1>About this site</h1>
-      <p>
-        Hoover Robotics Club runs this site as a community bulletin board for robotics
-        activity in and around Palo Alto — summer camps, workshops, competitions, and
-        other events worth knowing about. We don't run these programs ourselves; we
-        just help local students and families find out about them.
+  <!-- About Content -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        About this site
+      </div>
+      <h1 style="max-width: 32ch;">A community bulletin board for <span class="accent">Palo Alto youth robotics</span>.</h1>
+      <p class="lead" style="max-width: 70ch;">
+        Hoover Robotics Club runs this site as a simple hub for robotics activity around
+        Palo Alto — summer camps, workshops, competitions, and other events worth knowing
+        about. We don't necessarily run these programs ourselves; we help local students
+        and families find out about them.
       </p>
-      <p>
+      <p class="lead" style="max-width: 70ch;">
         Have something robotics-related in Palo Alto you'd like posted here? Email us at
-        <a href="mailto:hoover.robotics.club@gmail.com">hoover.robotics.club@gmail.com</a>.
+        <a href="mailto:hoover.robotics.club@gmail.com" style="color: var(--teal-700); font-weight: 600; text-decoration: underline;">hoover.robotics.club@gmail.com</a>.
       </p>
-    </section>
-  </main>
+      <div class="hero-cta-row">
+        <a href="index.html#board" class="btn btn-teal">Browse the Community Board</a>
+        <a href="mailto:hoover.robotics.club@gmail.com?subject=Hoover%20Robotics%20Club%20%E2%80%94%20Community%20Board%20Submission" class="btn btn-ghost">Email Directly</a>
+      </div>
+    </div>
+  </section>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    Hoover Robotics Club &middot; <a href="mailto:hoover.robotics.club@gmail.com">hoover.robotics.club@gmail.com</a>
+    <div class="container footer-inner">
+      <div>
+        <strong>Hoover Robotics Club</strong> · Palo Alto, California ·
+        <a href="mailto:hoover.robotics.club@gmail.com">hoover.robotics.club@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#board">Board</a>
+        <a href="index.html#pathways">Pathways</a>
+        <a href="about.html">About</a>
+        <a href="https://www.kalipsorobotics.com/about-3-1" target="_blank" rel="noopener noreferrer">Kalipso Robotics</a>
+      </div>
+    </div>
   </footer>
+
 </body>
 </html>
